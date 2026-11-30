@@ -87,9 +87,15 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .dec-btn:hover{background:#F1EBE1}
 .dec-quotes{display:flex;flex-direction:column;gap:12px;border-left:1px solid rgba(250,248,244,.25);padding-left:26px}
 .dec-stars{margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E6D3BA}
-.dec-quotes blockquote{margin:0;font-size:15px;line-height:1.5}
+.dec-quotes blockquote{margin:0;font-size:15px;line-height:1.5;border-left:3px solid #A38668;padding-left:14px}
 .dec-quotes cite{display:block;font-style:normal;font-size:13px;font-weight:700;opacity:.8;margin-top:2px}
 .dec-quotes a{color:#E6D3BA;font-weight:700;text-decoration:none}
+.dec{position:relative;overflow:hidden;isolation:isolate}
+.dec-waves{position:absolute;right:-6px;bottom:-34px;width:300px;z-index:-1;pointer-events:none}
+.dec-ico{display:block;width:84px;height:auto;margin-bottom:10px}
+.dec h2::after{content:"";display:block;width:72px;height:4px;border-radius:4px;background:linear-gradient(90deg,#E6D3BA 0 60%,#A38668 60%);margin-top:12px}
+.dec-steps span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E6D3BA;margin-right:7px;vertical-align:middle}
+@media (max-width:900px){.dec-waves{width:240px;right:-40px;bottom:-50px;opacity:.7}}
 @media (max-width:900px){.dec{grid-template-columns:1fr;padding:24px}.dec-quotes{border-left:0;padding-left:0;border-top:1px solid rgba(250,248,244,.25);padding-top:18px}}
 .proof b{color:var(--ink)}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -449,7 +455,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <div class="dec" id="cena" aria-label="Chef privada">
+    <svg class="dec-waves" viewBox="0 0 400 260" aria-hidden="true" fill="none" stroke-linecap="round">
+      <path d="M40 210 C140 120 240 120 340 210" stroke="#E6D3BA" stroke-width="9" opacity=".55"/>
+      <path d="M90 250 C175 175 260 175 345 250" stroke="#A38668" stroke-width="8" opacity=".7"/>
+      <path d="M20 150 C110 90 200 90 290 150 C340 185 375 188 400 170" stroke="#FAF8F4" stroke-width="6" opacity=".22"/>
+      <circle cx="330" cy="60" r="16" fill="#E6D3BA" opacity=".8"/>
+      <circle cx="368" cy="96" r="8" fill="#A38668"/>
+    </svg>
     <div class="dec-main">
+      <svg class="dec-ico" viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 34 a14 14 0 0 1 28 0" stroke="#E6D3BA" stroke-width="4"/>
+        <path d="M32 12v5M15 19l3.5 3.5M49 19l-3.5 3.5" stroke="#E6D3BA" stroke-width="4"/>
+        <path d="M58 36 H110 C110 52 99 60 84 60 C69 60 58 52 58 36 Z" stroke="#FAF8F4" stroke-width="4"/>
+        <path d="M76 28 c-5 -5 5 -9 0 -14 M92 28 c-5 -5 5 -9 0 -14" stroke="#A38668" stroke-width="3.5"/>
+      </svg>
       <p class="eyebrow">Chef privada · Temporada de diciembre</p>
       <h2>¿Y si hoy nadie cocina?</h2>
       <p>Llego a tu casa o Airbnb y preparo tu desayuno, comida o cena con calma y a tu gusto, con opciones veganas, vegetarianas y sin gluten. Tú convives con los tuyos; yo cocino, sirvo y recojo.</p>
