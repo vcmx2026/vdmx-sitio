@@ -3,6 +3,7 @@
 //                        site falls back to its built-in fixed answers.
 //   POST /api/subscribe  "Experiencias de temporada" email list, stored in the portal's D1 (table guests).
 //   GET  /evento/<id>    Share link for one event: preview tags (title, poster) for WhatsApp/Facebook, then opens it in the agenda.
+//   POST /api/clic       Anonymous counts for the agenda (opens, ticket/share/RSVP clicks). No cookies, no personal data: day + key + count in site_usage.
 //   GET  /api/eventos    Community events sent by collaborators and approved by Victoria in portal.vdmxbaja.com/admin.
 // Conversations are not stored. Only daily counters (hashed IP) are kept to cap usage and cost.
 import KNOWLEDGE from './knowledge.js';
@@ -35,6 +36,7 @@ export default {
     if (url.pathname === '/api/chat') return guard(req, env, chat);
     if (url.pathname === '/api/subscribe') return guard(req, env, subscribe);
     if (url.pathname === '/api/eventos' && req.method === 'GET') return eventos(env);
+    if (url.pathname === '/api/clic') return guard(req, env, clic);
     if (url.pathname.startsWith('/evento/') && req.method === 'GET') return shareEvent(req, env, url);
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
@@ -173,6 +175,7 @@ async function shareEvent(req, env, url) {
   const slug = decodeURIComponent(url.pathname.slice('/evento/'.length)).replace(/\/+$/, '').slice(0, 90);
   const en = url.searchParams.get('l') === 'en';
   const e = (await allEvents(req, env)).find(x => evSlug(x.fecha, x.titulo) === slug);
+  if (e && !BOT_UA.test(req.headers.get('User-Agent') || '')) { try { await bump(env, 'ev:link:' + slug); } catch (err) { console.error(err); } }
   const target = e ? '/?evento=' + encodeURIComponent(slug) + (en ? '&l=en' : '') + '#eventos' : '/' + (en ? '?l=en' : '') + '#eventos';
   if (!e) return Response.redirect(new URL(target, url.origin).toString(), 302);
   const title = (en && e.titulo_en) || e.titulo;
@@ -188,4 +191,19 @@ async function shareEvent(req, env, url) {
 <meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="0;url=${esc(target)}"><link rel="icon" href="/favicon.png"></head>
 <body style="font-family:system-ui,sans-serif;background:#FAF8F4;color:#33363B;padding:24px"><p><a href="${esc(target)}">${esc(title)}</a></p><script>location.replace(${JSON.stringify(target)});</script></body></html>`;
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
+}
+
+// ---------------- anonymous agenda counts ----------------
+const BOT_UA = /bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|vkshare|skype|linkedin|pinterest|headless/i;
+const CLICK_KINDS = ['boletos', 'compartir', 'rsvp', 'calendario', 'mapa', 'como_llegar', 'instagram'];
+async function clic(b, req, env) {
+  if (BOT_UA.test(req.headers.get('User-Agent') || '')) return json({ ok: true });
+  // at most 300 counted clicks per visitor per day (visitor = daily hash of the IP, never stored raw)
+  if (await bump(env, 'clk:' + (await visitor(req))) > 300) return json({ ok: true });
+  if (b.k === 'agenda') { await bump(env, 'agenda:view'); return json({ ok: true }); }
+  const kind = CLICK_KINDS.includes(b.k) ? b.k : null;
+  const slug = typeof b.e === 'string' && /^\d{4}-\d\d-\d\d-[a-z0-9-]{1,60}$/.test(b.e) ? b.e : null;
+  if (!kind || !slug) throw new HttpError(400, 'bad_click');
+  await bump(env, 'ev:' + kind + ':' + slug);
+  return json({ ok: true });
 }
