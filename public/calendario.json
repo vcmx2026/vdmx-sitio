@@ -76,7 +76,13 @@
       "descripcion_en": "Start the year together: RHYE live in concert under the desert sky, LP Giobbi with her jazz-piano-rooted house, and David Block in a live set as The Human Experience. From 8 PM till late. Part of the New Year's Community Gathering & Celebration across El Ganzo, Veleros and Crania; also included in the Celebration Pass (Dec 31 + Jan 2), the Stay Package and the Pirate Pass.",
       "org": "Crania · Hotel El Ganzo · Veleros",
       "org_ig": "craniareclaim",
-      "artistas_ig": [],
+      "artistas_ig": [
+        "rhye",
+        "lpgiobbi",
+        "humanexperiencecreations",
+        "hotelelganzo",
+        "velerosbeachclub"
+      ],
       "boletos": "https://www.ticketfairy.com/event/into-something-good-rhye-2jan2027",
       "instagram": "https://www.instagram.com/p/DgGZs5Osvlt/",
       "imagen": "",
