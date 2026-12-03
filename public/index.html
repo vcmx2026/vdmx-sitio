@@ -240,6 +240,8 @@ footer.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10
   .t-2,.t-3{grid-column:span 2}
   nav.dock a{padding:7px 10px}
 }
+@media (max-width:460px){nav.dock .bar{gap:0;padding:5px}nav.dock a{padding:7px 7px;font-size:10.5px}}
+@media (max-width:370px){nav.dock{padding-left:6px;padding-right:6px}nav.dock .bar{padding:4px}nav.dock a{padding:6px 4px;font-size:10px;letter-spacing:-.01em}}
 
 .me-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;margin-bottom:28px}
 .me-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:35% center;border-radius:200px 200px 24px 24px;max-width:100%}
@@ -1008,6 +1010,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
   <a href="#dia" data-nav="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>Experiencias</a>
   <a href="#arma" data-nav="arma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></svg>Reservar</a>
+  <a href="#eventos" data-nav="eventos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/><circle cx="15.5" cy="17.5" r="1" fill="currentColor"/></svg>Agenda</a>
   <a href="#resenas" data-nav="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Reseñas</a>
   <a class="wa" href="#contacto" data-nav="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Contacto</a>
 </div></nav>
@@ -1361,7 +1364,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
     "¿Organizas eventos en Baja?":"Do you host events in Baja?",
     "Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.":"Festivals, workshops, dinners or volunteer days: join as a partner and get your private link to post your events on this calendar, with your tickets and your Instagram.",
-    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
+    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Agenda":"Events","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
     "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
   });
   var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
