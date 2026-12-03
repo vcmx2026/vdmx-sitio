@@ -455,6 +455,10 @@ html[lang="en"] .aviso-note{display:block}
 .ev-body .gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .ev-body .btn{padding:9px 16px;font-size:14px}
 .ev-img{display:block;width:100%;max-height:460px;object-fit:contain;background:var(--sand);border-radius:14px;margin-bottom:4px}
+.ev-share{display:flex;flex-wrap:wrap;gap:8px;background:var(--sand);border-radius:14px;padding:10px}
+.ev-share a,.ev-share button{font:inherit;font-size:13px;font-weight:700;color:var(--olive);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
+.ev.ev-focus{border-color:var(--olive);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 22%,transparent)}
+.ev{scroll-margin-top:90px}
 .ev-org{font-size:13px;color:var(--tan-ink);font-weight:700}
 .ev-org a{color:inherit}
 .ig{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);margin-top:4px}
@@ -1364,7 +1368,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
     "¿Organizas eventos en Baja?":"Do you host events in Baja?",
     "Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.":"Festivals, workshops, dinners or volunteer days: join as a partner and get your private link to post your events on this calendar, with your tickets and your Instagram.",
-    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Agenda":"Events","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
+    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Agenda":"Events","Compartir":"Share","Copiar enlace":"Copy link","¡Enlace copiado!":"Link copied!","Correo":"Email","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
     "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
   });
   var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
@@ -1419,6 +1423,16 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
 
   // ---------- community events ----------
   var remote=[];
+  function evSlug(f,t){t=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');return f+'-'+(t||'evento');}
+  function shareEv(e,box){
+    var url=location.origin+'/evento/'+evSlug(e.fecha,e.titulo)+(L()==='en'?'?l=en':''), title=tx(e,'titulo'), text=title+' · '+fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora):'');
+    if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});return;}
+    var open=box.querySelector('.ev-share'); if(open){open.remove();return;}
+    var p=el('div','ev-share'), links=[['WhatsApp','https://wa.me/?text='+encodeURIComponent(text+'\n'+url)],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)],['X','https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url)],[T('Correo'),'mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text+'\n'+url)]];
+    links.forEach(function(l){var a=el('a',null,l[0]);a.href=l[1];a.target='_blank';a.rel='noopener';p.appendChild(a);});
+    var cp=el('button',null,T('Copiar enlace'));cp.type='button';cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){cp.textContent=T('¡Enlace copiado!');},function(){window.prompt(T('Copiar enlace'),url);});};
+    p.appendChild(cp); var g=box.querySelector('.gl'); if(g) g.insertAdjacentElement('afterend',p); else box.appendChild(p);
+  }
   function fromApi(e){return {fecha:e.date,hora:e.time,fin:e.end_time,titulo:e.title,titulo_en:e.title_en,lugar:e.place,descripcion:e.description,descripcion_en:e.description_en,boletos:e.ticket_url,instagram:e.instagram_url,org:e.org,org_ig:e.org_ig,org_web:e.org_web};}
   function igSrc(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u||'');return m?'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/':'';}
   function events(){return (data&&Array.isArray(data.eventos)?data.eventos:[]).concat(remote).filter(function(e){return e&&/^\d{4}-\d\d-\d\d$/.test(e.fecha)&&e.titulo;}).sort(function(a,b){return (a.fecha+(a.hora||'')).localeCompare(b.fecha+(b.hora||''));});}
@@ -1437,6 +1451,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     if(!list.length){box.appendChild(el('p','ev-empty',T(evDay?'No hay eventos este día.':'Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.')));return;}
     list.forEach(function(e){
       var c=el('article','ev'), dt=el('div','ev-date'), pd=parse(e.fecha);
+      c.id='ev-'+evSlug(e.fecha,e.titulo); if(c.id===focusId) c.classList.add('ev-focus');
       dt.appendChild(el('b',null,String(pd.getDate()))); dt.appendChild(el('span',null,pd.toLocaleDateString(loc(),{month:'short'}).replace('.','')));
       var b=el('div','ev-body');
       if(e.imagen&&/^\/img\/[\w\/.-]+$/.test(e.imagen)){var im=document.createElement('img');im.className='ev-img';im.src=e.imagen;im.loading='lazy';im.decoding='async';im.alt=T('Cartel de ')+tx(e,'titulo');b.appendChild(im);}
@@ -1452,6 +1467,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       if(e.boletos&&/^https:\/\//.test(e.boletos)){var tk=el('a','btn btn-solid',T('Comprar boletos'));tk.href=e.boletos;tk.target='_blank';tk.rel='noopener';gl.appendChild(tk);}
       var r=el('a',e.boletos?'btn btn-ghost':'btn btn-solid',T('Confirmar asistencia')); r.href=WA+encodeURIComponent(msg); r.target='_blank'; r.rel='noopener'; gl.appendChild(r);
       var g=el('a','btn btn-ghost',T('Agregar a mi calendario')); g.href=gcal(e); g.target='_blank'; g.rel='noopener'; gl.appendChild(g);
+      var sh=el('button','btn btn-ghost',T('Compartir'));sh.type='button';(function(e,b){sh.onclick=function(){shareEv(e,b);};})(e,b);gl.appendChild(sh);
       if(e.enlace&&/^https:\/\//.test(e.enlace)){var m=el('a','btn btn-ghost',T('Más información'));m.href=e.enlace;m.target='_blank';m.rel='noopener';gl.appendChild(m);}
       var mq=String(e.mapa||e.lugar||'').trim();
       if(mq){var dir=el('a','btn btn-ghost',T('Cómo llegar'));dir.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mq);dir.target='_blank';dir.rel='noopener';gl.appendChild(dir);}
@@ -1466,13 +1482,18 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       c.append(dt,b); box.appendChild(c);
     });
   }
+  var focusId=null;
   function initEvents(){
+    var want=null; try{want=new URLSearchParams(location.search).get('evento');}catch(e){}
+    var hit=want?events().filter(function(e){return evSlug(e.fecha,e.titulo)===want;})[0]:null;
+    if(hit){focusId='ev-'+want; if(hit.fecha<today) evDay=hit.fecha;}
     var root=document.getElementById('ev-cal'); if(!root) return;
     var days={}; events().forEach(function(e){days[e.fecha]=1;});
     var nxt=events().filter(function(e){return e.fecha>=today;})[0];
-    evCal=Cal(root,{start:nxt?nxt.fecha:today,toggle:true,legend:'Día con evento',state:function(ds){return {has:!!days[ds]};},pick:function(ds){evDay=ds;renderEvents();}});
+    evCal=Cal(root,{start:hit?hit.fecha:nxt?nxt.fecha:today,toggle:true,legend:'Día con evento',state:function(ds){return {has:!!days[ds]};},pick:function(ds){evDay=ds;renderEvents();}});
     document.getElementById('ev-all').onclick=function(){evDay=null;evCal.clear();renderEvents();};
     evCal.render(); renderEvents();
+    if(hit&&location.hash==='#eventos'){setTimeout(function(){var c=document.getElementById(focusId);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},250);}
   }
 
   // ---------- booking picker ----------

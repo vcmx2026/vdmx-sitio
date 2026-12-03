@@ -2,6 +2,7 @@
 //   POST /api/chat       AI assistant (Claude). Needs the secret ANTHROPIC_API_KEY; without it the
 //                        site falls back to its built-in fixed answers.
 //   POST /api/subscribe  "Experiencias de temporada" email list, stored in the portal's D1 (table guests).
+//   GET  /evento/<id>    Share link for one event: preview tags (title, poster) for WhatsApp/Facebook, then opens it in the agenda.
 //   GET  /api/eventos    Community events sent by collaborators and approved by Victoria in portal.vdmxbaja.com/admin.
 // Conversations are not stored. Only daily counters (hashed IP) are kept to cap usage and cost.
 import KNOWLEDGE from './knowledge.js';
@@ -34,6 +35,7 @@ export default {
     if (url.pathname === '/api/chat') return guard(req, env, chat);
     if (url.pathname === '/api/subscribe') return guard(req, env, subscribe);
     if (url.pathname === '/api/eventos' && req.method === 'GET') return eventos(env);
+    if (url.pathname.startsWith('/evento/') && req.method === 'GET') return shareEvent(req, env, url);
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
   }
@@ -144,4 +146,45 @@ async function eventos(env) {
     console.error(e && e.stack || e);
     return json({ eventos: [], error: 'unavailable' }, 200);
   }
+}
+
+// ---------------- share links: /evento/<fecha>-<titulo> ----------------
+// Same slug rule as the agenda script in public/index.html (evSlug).
+export function evSlug(fecha, titulo) {
+  const t = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+  return fecha + '-' + (t || 'evento');
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function allEvents(req, env) {
+  let list = [];
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/calendario.json', req.url)));
+    if (r.ok) { const d = await r.json(); if (Array.isArray(d.eventos)) list = d.eventos; }
+  } catch (e) { console.error('calendario.json', e); }
+  try {
+    const r = await env.DB.prepare(`SELECT e.title AS titulo, e.title_en AS titulo_en, e.date AS fecha, e.time AS hora, e.place AS lugar, e.description AS descripcion, e.description_en AS descripcion_en
+      FROM community_events e JOIN collaborators c ON c.id = e.collaborator_id WHERE e.status = 'approved' AND c.active = 1`).all();
+    list = list.concat(r.results || []);
+  } catch (e) { console.error('community_events', e); }
+  return list.filter(e => e && /^\d{4}-\d\d-\d\d$/.test(e.fecha) && e.titulo);
+}
+async function shareEvent(req, env, url) {
+  const slug = decodeURIComponent(url.pathname.slice('/evento/'.length)).replace(/\/+$/, '').slice(0, 90);
+  const en = url.searchParams.get('l') === 'en';
+  const e = (await allEvents(req, env)).find(x => evSlug(x.fecha, x.titulo) === slug);
+  const target = e ? '/?evento=' + encodeURIComponent(slug) + (en ? '&l=en' : '') + '#eventos' : '/' + (en ? '?l=en' : '') + '#eventos';
+  if (!e) return Response.redirect(new URL(target, url.origin).toString(), 302);
+  const title = (en && e.titulo_en) || e.titulo;
+  const d = new Date(e.fecha + 'T12:00:00Z').toLocaleDateString(en ? 'en-US' : 'es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const when = d + (e.hora ? ' · ' + e.hora : '') + (e.lugar ? ' · ' + e.lugar : '');
+  const desc = (when + '. ' + ((en && e.descripcion_en) || e.descripcion || '')).slice(0, 280);
+  const img = e.imagen && /^\/img\/[\w\/.-]+$/.test(e.imagen) ? url.origin + e.imagen : url.origin + '/og.jpg';
+  const page = url.origin + url.pathname + (en ? '?l=en' : '');
+  const html = `<!doctype html><html lang="${en ? 'en' : 'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · VDMX Baja</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(page)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="VDMX Baja"><meta property="og:url" content="${esc(page)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(img)}">
+<meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="0;url=${esc(target)}"><link rel="icon" href="/favicon.png"></head>
+<body style="font-family:system-ui,sans-serif;background:#FAF8F4;color:#33363B;padding:24px"><p><a href="${esc(target)}">${esc(title)}</a></p><script>location.replace(${JSON.stringify(target)});</script></body></html>`;
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
 }
