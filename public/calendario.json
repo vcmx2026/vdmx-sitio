@@ -1,0 +1,23 @@
+{
+  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar.",
+  "_ejemplo_evento": {
+    "fecha": "2026-12-14",
+    "hora": "09:00",
+    "fin": "12:00",
+    "titulo": "Limpieza de playa en La Cachora",
+    "titulo_en": "Beach clean-up at La Cachora",
+    "lugar": "Playa La Cachora, Todos Santos",
+    "descripcion": "Traemos bolsas y guantes. Trae agua, gorra y bloqueador.",
+    "descripcion_en": "We bring bags and gloves. Bring water, a hat and sunscreen.",
+    "enlace": ""
+  },
+  "eventos": [],
+  "reservas": {
+    "horarios": ["08:00", "10:00", "13:00", "15:00", "18:00", "19:00", "20:00"],
+    "dias_cerrados": [],
+    "fechas_ocupadas": [],
+    "horarios_ocupados": {},
+    "aviso_minimo_dias": 2,
+    "meses_adelante": 6
+  }
+}

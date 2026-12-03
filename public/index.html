@@ -419,6 +419,50 @@ html[lang="en"] .aviso-note{display:block}
 
 .langbtn{font:inherit;font-size:13px;font-weight:800;letter-spacing:.08em;min-width:44px;height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .langbtn:hover{border-color:var(--tan)}
+
+/* calendars: community agenda (#eventos) + booking picker (#contacto) */
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head h4{margin:0;font-family:var(--display);font-size:24px;font-weight:600;text-transform:capitalize}
+.cal-head button{width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--olive);font-size:17px;cursor:pointer}
+.cal-head button:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-dow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0}
+.cal-day{position:relative;aspect-ratio:1;min-height:38px;border-radius:12px;border:1.5px solid transparent;background:var(--bg);font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cal-day:hover:not(:disabled){border-color:var(--tan)}
+.cal-day:disabled{background:transparent;color:#B9B4AA;font-weight:500;cursor:default;text-decoration:line-through;text-decoration-color:#D8D1C4}
+.cal-day.blank{visibility:hidden}
+.cal-day.today{border-color:var(--line)}
+.cal-day.has::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--tan)}
+.cal-day[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.cal-day[aria-pressed=true]::after{background:#fff}
+.cal-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tan);margin-right:6px;vertical-align:middle}
+.ev-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.ev-list{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ev-list-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ev-list-h h3{font-size:26px}
+.ev-list-h button{font:inherit;font-size:13px;font-weight:700;color:var(--sea);background:none;border:0;cursor:pointer;text-decoration:underline;padding:4px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.ev-date{background:var(--sand);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;height:max-content}
+.ev-date b{font-family:var(--display);font-size:30px;line-height:1;color:var(--olive)}
+.ev-date span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tan-ink)}
+.ev-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ev-body h4{margin:0;font-family:var(--display);font-size:22px;font-weight:600;line-height:1.15}
+.ev-meta{font-size:13px;color:var(--muted);font-weight:600}
+.ev-body .gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ev-body .btn{padding:9px 16px;font-size:14px}
+.ev-empty{background:var(--sand);border-radius:var(--r);padding:22px;color:var(--muted)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.bk-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bk-side h4{margin:0;font-size:13px;font-weight:700;font-family:var(--body)}
+.bk-slots{display:flex;flex-wrap:wrap;gap:8px}
+.bk-slots button{font:inherit;font-size:14px;font-weight:700;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bk-slots button:hover{border-color:var(--tan)}
+.bk-slots button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.bk-pick{background:var(--sand);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--olive)}
+.bk-hint{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.ev-layout,.bk{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://vdmxbaja.com/#business", "name": "VDMX Baja", "alternateName": ["VDMX · Victoria Chavez", "Victoria Gonzalez Chavez", "Shakti Bowl"], "description": "VDMX Baja: Victoria Chavez, chef privada y curadora de experiencias en Todos Santos, Los Cabos y La Paz: cenas privadas, barra, café, concierge, chofer, aventuras y concierge VIP para hoteles.", "url": "https://vdmxbaja.com/", "image": "https://vdmxbaja.com/og.jpg", "logo": "https://vdmxbaja.com/favicon.png", "address": {"@type": "PostalAddress", "addressLocality": "Todos Santos", "addressRegion": "Baja California Sur", "addressCountry": "MX"}, "areaServed": [{"@type": "City", "name": "Todos Santos"}, {"@type": "City", "name": "El Pescadero"}, {"@type": "City", "name": "Cabo San Lucas"}, {"@type": "City", "name": "San José del Cabo"}, {"@type": "City", "name": "La Paz"}], "knowsLanguage": ["es", "en"], "priceRange": "$$$", "founder": {"@type": "Person", "name": "Victoria Gonzalez Chavez", "jobTitle": "Chef privada y curadora de experiencias"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chef privada", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bartender privada y mixología", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Estación de café, jugos y smoothies", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Concierge y curaduría de experiencias", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Chofer privada y traslados", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Logística de eventos y festivales", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Concierge VIP para hoteles, restaurantes y venues", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interpretación inglés–español", "areaServed": "Baja California Sur"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Clases de cocina mexicana", "areaServed": "Baja California Sur"}}]}}</script>
 </head>
@@ -815,6 +859,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>Presidencia de la Sociedad de Alumnos, Educadores de Baja California · 2015</li>
     </ul>
   </div>
+  <a class="card" href="#eventos" style="margin-top:16px;text-decoration:none;color:inherit;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap">
+    <svg viewBox="0 0 32 32" width="44" height="44" fill="none" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6"/><circle cx="11" cy="18" r="1.3" fill="var(--tan)" stroke="none"/><circle cx="16" cy="18" r="1.3" fill="var(--tan)" stroke="none"/><circle cx="21" cy="23" r="1.3" fill="var(--tan)" stroke="none"/></svg>
+    <div style="flex:1;min-width:220px"><p class="eyebrow">Agenda comunitaria</p><h3 style="color:var(--ink)">Eventos en la comunidad</h3><p>Voluntariados, limpiezas de playa y festivales. Mira el calendario y confirma tu asistencia.</p></div>
+    <span class="btn btn-ghost">Ver calendario →</span>
+  </a>
   <div class="card" style="margin-top:16px;background:var(--sand)">
     <h3>Deja Baja mejor de como la encontraste</h3>
     <div class="grid3" style="margin-top:6px">
@@ -824,6 +873,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div><strong>Compra y contrata local</strong><p>Mis recomendaciones empiezan por huertas, artesanos y pequeños negocios.</p></div>
     </div>
     <div><a class="btn btn-solid" href="#contacto" data-topic="Comunidad y voluntariado" style="margin-top:8px">Pregúntame cómo participar</a></div>
+  </div>
+</div></section>
+
+<!-- AGENDA COMUNITARIA -->
+<section class="view" data-view="eventos" hidden><div class="wrap">
+  <a class="back" href="#comunidad">← Comunidad</a>
+  <div class="vhead"><p class="eyebrow">Agenda comunitaria</p><h2>Eventos en la comunidad</h2><p>Voluntariados, limpiezas de playa, comidas solidarias, talleres y festivales en Todos Santos y Los Cabos. Elige un día en el calendario y confirma tu asistencia.</p></div>
+  <div class="ev-layout">
+    <div class="cal" id="ev-cal" aria-label="Calendario de eventos comunitarios"></div>
+    <div class="ev-list">
+      <div class="ev-list-h"><h3 id="ev-title">Próximos eventos</h3><button type="button" id="ev-all" hidden>Ver todos</button></div>
+      <div id="ev-items" class="ev-list" aria-live="polite"></div>
+    </div>
   </div>
 </div></section>
 
@@ -872,11 +934,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="field"><label for="c-contact">Tu teléfono o correo *</label><input id="c-contact" type="text" autocomplete="email" required></div>
       <div class="field"><label for="c-topic">Tema</label><select id="c-topic"><option>Chef privada, barra o café</option><option>Concierge y experiencias</option><option>Traslados</option><option>Concierge VIP para hotel, restaurante o venue</option><option>Anfitriones y eventos</option><option>Interpretación o traducción</option><option>Alianzas</option><option>Recursos</option><option>Comunidad y voluntariado</option><option>Otro</option></select></div>
     </div>
-    <div class="fields" id="c-datefields" hidden>
-      <div class="field"><label for="c-date">Fecha *</label><input id="c-date" type="date"></div>
-      <div class="field"><label for="c-time">Hora de inicio</label><input id="c-time" type="time"></div>
+    <div id="c-datefields" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="bk" id="bk" hidden>
+      <div class="cal" id="bk-cal" aria-label="Elige la fecha de tu servicio"></div>
+      <div class="bk-side">
+        <h4>Hora de inicio</h4>
+        <div class="bk-slots" id="bk-slots"></div>
+        <p class="bk-hint" id="bk-hint">Primero elige un día en el calendario.</p>
+        <p class="bk-pick" id="bk-pick" hidden></p>
+      </div>
+    </div>
+    <div class="fields">
+      <div class="field" data-bk-fallback><label for="c-date">Fecha *</label><input id="c-date" type="date"></div>
+      <div class="field" data-bk-fallback><label for="c-time">Hora de inicio</label><input id="c-time" type="time"></div>
       <div class="field"><label for="c-area">Zona</label><select id="c-area"><option>Todos Santos</option><option>Pescadero</option><option>Cabo San Lucas</option><option>San José del Cabo</option><option>La Paz</option><option>Otra</option></select></div>
       <div class="field"><label for="c-guests">Personas</label><input id="c-guests" type="number" min="1"></div>
+    </div>
     </div>
     <div class="field"><label for="c-msg">Mensaje</label><textarea id="c-msg" rows="4"></textarea></div>
     <p class="c-err" id="c-err" role="alert" hidden></p>
@@ -1111,7 +1184,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     add('cb-bot', it[l], acts);
   }
   var hist=[], aiOff=!/^https?:$/.test(location.protocol), busy=false;
-  var SEC={contacto:['#contacto','Escribirle a Victoria','Message Victoria'],arma:['#arma','Personalizar mi experiencia','Build my experience'],whatsapp:['https://wa.me/523121168890','WhatsApp','WhatsApp'],dia:['#dia','Elegir mi estilo','Choose my style'],comer:['#comer','Comer y beber','Eat & drink'],moverse:['#moverse','Planear y moverse','Plan & get around'],casa:['#casa','Anfitriones y eventos','Hosts & events'],aventuras:['#aventuras','Aventuras','Adventures'],cultura:['#cultura','Inmersión cultural','Cultural immersion'],vip:['#vip','Concierge VIP','VIP concierge'],comunidad:['#comunidad','Comunidad','Community'],alianzas:['#alianzas','Alianzas','Partnerships'],recursos:['#recursos','Recursos','Resources'],resenas:['#resenas','Reseñas','Reviews'],sobre:['#sobre','Conoce a Victoria','Meet Victoria']};
+  var SEC={contacto:['#contacto','Escribirle a Victoria','Message Victoria'],arma:['#arma','Personalizar mi experiencia','Build my experience'],whatsapp:['https://wa.me/523121168890','WhatsApp','WhatsApp'],dia:['#dia','Elegir mi estilo','Choose my style'],comer:['#comer','Comer y beber','Eat & drink'],moverse:['#moverse','Planear y moverse','Plan & get around'],casa:['#casa','Anfitriones y eventos','Hosts & events'],aventuras:['#aventuras','Aventuras','Adventures'],cultura:['#cultura','Inmersión cultural','Cultural immersion'],vip:['#vip','Concierge VIP','VIP concierge'],comunidad:['#comunidad','Comunidad','Community'],eventos:['#eventos','Agenda comunitaria','Community calendar'],alianzas:['#alianzas','Alianzas','Partnerships'],recursos:['#recursos','Recursos','Resources'],resenas:['#resenas','Reseñas','Reviews'],sobre:['#sobre','Conoce a Victoria','Meet Victoria']};
   function ask(q){
     q=q.trim(); if(!q||busy) return; lastQ=q; add('cb-user', q);
     if(aiOff){ setTimeout(function(){answer(q);}, 350); return; }
@@ -1263,6 +1336,147 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
 })();
 </script>
 <script>
+// Calendars: community agenda (#eventos) and booking picker (#contacto). Data: /calendario.json (edit that file to publish events or block dates).
+(function(){
+  Object.assign(I18N,{
+    "Agenda comunitaria":"Community calendar","Eventos en la comunidad":"Community events","← Comunidad":"← Community",
+    "Voluntariados, limpiezas de playa, comidas solidarias, talleres y festivales en Todos Santos y Los Cabos. Elige un día en el calendario y confirma tu asistencia.":"Volunteer days, beach clean-ups, community meals, workshops and festivals in Todos Santos and Los Cabos. Pick a day on the calendar and RSVP.",
+    "Voluntariados, limpiezas de playa y festivales. Mira el calendario y confirma tu asistencia.":"Volunteer days, beach clean-ups and festivals. See the calendar and RSVP.",
+    "Ver calendario →":"See calendar →","Próximos eventos":"Upcoming events","Ver todos":"See all","Hora de inicio":"Start time",
+    "Primero elige un día en el calendario.":"First pick a day on the calendar.","Elige una hora para ese día.":"Pick a time for that day.",
+    "Ese día ya no tiene horarios libres. Elige otro día.":"That day has no open times left. Please pick another day.",
+    "Calendario de eventos comunitarios":"Community events calendar","Elige la fecha de tu servicio":"Pick the date of your service",
+    "Mes anterior":"Previous month","Mes siguiente":"Next month","Día con evento":"Day with an event","No disponible":"Unavailable",
+    "Confirmar asistencia":"RSVP","Más información":"More info","Agregar a mi calendario":"Add to my calendar",
+    "No hay eventos este día.":"No events on this day.",
+    "Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.":"No events are posted right now. Leave your email below and I'll let you know about the next ones.",
+    "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
+    "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
+  });
+  var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
+  function L(){return LANG==='en'?'en':'es';}
+  function loc(){return L()==='en'?'en-US':'es-MX';}
+  function pad(n){return (n<10?'0':'')+n;}
+  function iso(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d);}
+  function todayISO(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){var d=new Date();return iso(d.getFullYear(),d.getMonth(),d.getDate());}}
+  function parse(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+  function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d.getFullYear(),d.getMonth(),d.getDate());}
+  function fmtLong(s){return parse(s).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+  function fmtTime(t){if(!t)return '';var a=t.split(':'),d=new Date(2000,0,1,+a[0],+a[1]);return d.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'});}
+  function tx(o,k){return (L()==='en'&&o[k+'_en'])?o[k+'_en']:(o[k]||'');}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  var today=todayISO();
+
+  // generic month calendar
+  function Cal(root,opts){
+    var t=parse(opts.start||today), view={y:t.getFullYear(),m:t.getMonth()}, sel=null;
+    function render(){
+      root.textContent='';
+      root.setAttribute('aria-label',T(root.getAttribute('data-label')||root.getAttribute('aria-label')));
+      var head=el('div','cal-head'), prev=el('button',null,'←'), next=el('button',null,'→');
+      prev.type=next.type='button'; prev.setAttribute('aria-label',T('Mes anterior')); next.setAttribute('aria-label',T('Mes siguiente'));
+      var first=iso(view.y,view.m,1);
+      prev.disabled=opts.min&&first<=opts.min.slice(0,8)+'01';
+      next.disabled=opts.max&&(view.m===11?iso(view.y+1,0,1):iso(view.y,view.m+1,1))>opts.max;
+      prev.onclick=function(){view.m--;if(view.m<0){view.m=11;view.y--;}render();};
+      next.onclick=function(){view.m++;if(view.m>11){view.m=0;view.y++;}render();};
+      var h=el('h4',null,new Date(view.y,view.m,1).toLocaleDateString(loc(),{month:'long',year:'numeric'}));
+      head.append(prev,h,next); root.appendChild(head);
+      var g=el('div','cal-grid');
+      for(var i=0;i<7;i++){g.appendChild(el('div','cal-dow',new Date(2023,0,1+i).toLocaleDateString(loc(),{weekday:'short'}).replace('.','')));}
+      var lead=new Date(view.y,view.m,1).getDay(), n=new Date(view.y,view.m+1,0).getDate();
+      for(i=0;i<lead;i++){var b=el('span','cal-day blank');b.setAttribute('aria-hidden','true');g.appendChild(b);}
+      for(var d=1;d<=n;d++){(function(ds,d){
+        var st=opts.state(ds)||{}, b=el('button','cal-day'+(st.has?' has':'')+(ds===today?' today':''),String(d));
+        b.type='button'; b.disabled=!!st.off;
+        b.setAttribute('aria-label',fmtLong(ds)+(st.has?' · '+T('Día con evento'):'')+(st.off?' · '+T('No disponible'):''));
+        b.setAttribute('aria-pressed',ds===sel?'true':'false');
+        b.onclick=function(){sel=(opts.toggle&&sel===ds)?null:ds;render();opts.pick(sel);};
+        g.appendChild(b);
+      })(iso(view.y,view.m,d),d);}
+      root.appendChild(g);
+      if(opts.legend){var lg=el('div','cal-legend'),sp=el('span');sp.appendChild(el('i'));sp.appendChild(document.createTextNode(T(opts.legend)));lg.appendChild(sp);root.appendChild(lg);}
+    }
+    root.setAttribute('data-label',root.getAttribute('aria-label'));
+    return {render:render,clear:function(){sel=null;render();}};
+  }
+
+  var data=null, evCal=null, evDay=null, bkCal=null, bkDay=null, bkTime=null;
+
+  // ---------- community events ----------
+  function events(){return (data&&Array.isArray(data.eventos)?data.eventos:[]).filter(function(e){return e&&/^\d{4}-\d\d-\d\d$/.test(e.fecha)&&e.titulo;}).sort(function(a,b){return (a.fecha+(a.hora||'')).localeCompare(b.fecha+(b.hora||''));});}
+  function gcal(e){
+    var d=e.fecha.replace(/-/g,''), s=(e.hora||'').replace(':',''), f=(e.fin||'').replace(':','');
+    var dates=s?d+'T'+s+'00/'+d+'T'+(f||pad(Math.min(23,+s.slice(0,2)+2))+s.slice(2))+'00':d+'/'+addDays(e.fecha,1).replace(/-/g,'');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx(e,'titulo'))+'&dates='+dates+'&ctz='+TZ+'&details='+encodeURIComponent(tx(e,'descripcion'))+'&location='+encodeURIComponent(e.lugar||'');
+  }
+  function renderEvents(){
+    var box=document.getElementById('ev-items'); if(!box) return;
+    var all=events(), list=evDay?all.filter(function(e){return e.fecha===evDay;}):all.filter(function(e){return e.fecha>=today;});
+    document.getElementById('ev-title').textContent=evDay?fmtLong(evDay):T('Próximos eventos');
+    document.getElementById('ev-all').hidden=!evDay; document.getElementById('ev-all').textContent=T('Ver todos');
+    box.textContent='';
+    if(!list.length){box.appendChild(el('p','ev-empty',T(evDay?'No hay eventos este día.':'Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.')));return;}
+    list.forEach(function(e){
+      var c=el('article','ev'), dt=el('div','ev-date'), pd=parse(e.fecha);
+      dt.appendChild(el('b',null,String(pd.getDate()))); dt.appendChild(el('span',null,pd.toLocaleDateString(loc(),{month:'short'}).replace('.','')));
+      var b=el('div','ev-body');
+      b.appendChild(el('h4',null,tx(e,'titulo')));
+      var when=fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora)+(e.fin?'–'+fmtTime(e.fin):''):'');
+      b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')));
+      if(tx(e,'descripcion')) b.appendChild(el('p',null,tx(e,'descripcion')));
+      var gl=el('div','gl');
+      var msg=T('Hola Victoria, quiero confirmar mi asistencia a este evento:')+'\n'+tx(e,'titulo')+'\n'+T('Fecha: ')+fmtLong(e.fecha)+(e.hora?'\n'+T('Hora: ')+fmtTime(e.hora):'')+(e.lugar?'\n'+T('Lugar: ')+e.lugar:'')+'\n'+T('Mi nombre: ')+'\n'+T('Personas: ');
+      var r=el('a','btn btn-solid',T('Confirmar asistencia')); r.href=WA+encodeURIComponent(msg); r.target='_blank'; r.rel='noopener'; gl.appendChild(r);
+      var g=el('a','btn btn-ghost',T('Agregar a mi calendario')); g.href=gcal(e); g.target='_blank'; g.rel='noopener'; gl.appendChild(g);
+      if(e.enlace&&/^https:\/\//.test(e.enlace)){var m=el('a','btn btn-ghost',T('Más información'));m.href=e.enlace;m.target='_blank';m.rel='noopener';gl.appendChild(m);}
+      b.appendChild(gl); c.append(dt,b); box.appendChild(c);
+    });
+  }
+  function initEvents(){
+    var root=document.getElementById('ev-cal'); if(!root) return;
+    var days={}; events().forEach(function(e){days[e.fecha]=1;});
+    var nxt=events().filter(function(e){return e.fecha>=today;})[0];
+    evCal=Cal(root,{start:nxt?nxt.fecha:today,toggle:true,legend:'Día con evento',state:function(ds){return {has:!!days[ds]};},pick:function(ds){evDay=ds;renderEvents();}});
+    document.getElementById('ev-all').onclick=function(){evDay=null;evCal.clear();renderEvents();};
+    evCal.render(); renderEvents();
+  }
+
+  // ---------- booking picker ----------
+  function rs(){return (data&&data.reservas)||{};}
+  function freeSlots(ds){
+    var r=rs(), busy=(r.horarios_ocupados||{})[ds]||[];
+    return (r.horarios||[]).filter(function(h){return busy.indexOf(h)<0;});
+  }
+  function bkMin(){return addDays(today,Math.max(0,+rs().aviso_minimo_dias||0));}
+  function bkMax(){var t=parse(today);t.setMonth(t.getMonth()+(+rs().meses_adelante||6));return iso(t.getFullYear(),t.getMonth(),t.getDate());}
+  function bkOff(ds){var r=rs();return ds<bkMin()||ds>bkMax()||(r.dias_cerrados||[]).indexOf(parse(ds).getDay())>=0||(r.fechas_ocupadas||[]).indexOf(ds)>=0||!freeSlots(ds).length;}
+  function renderSlots(){
+    var box=document.getElementById('bk-slots'), hint=document.getElementById('bk-hint'), pick=document.getElementById('bk-pick'); if(!box) return;
+    box.textContent='';
+    if(!bkDay){hint.hidden=false;hint.textContent=T('Primero elige un día en el calendario.');pick.hidden=true;return;}
+    var s=freeSlots(bkDay);
+    hint.hidden=!!bkTime; hint.textContent=T(s.length?'Elige una hora para ese día.':'Ese día ya no tiene horarios libres. Elige otro día.');
+    s.forEach(function(h){var b=el('button',null,fmtTime(h));b.type='button';b.setAttribute('aria-pressed',h===bkTime?'true':'false');
+      b.onclick=function(){bkTime=h;document.getElementById('c-time').value=h;renderSlots();};box.appendChild(b);});
+    pick.hidden=false; pick.textContent=T('Elegiste: ')+fmtLong(bkDay)+(bkTime?' · '+fmtTime(bkTime):'');
+  }
+  function initBooking(){
+    var root=document.getElementById('bk-cal'); if(!root||!(rs().horarios||[]).length) return;
+    document.getElementById('bk').hidden=false;
+    document.querySelectorAll('[data-bk-fallback]').forEach(function(f){f.hidden=true;});
+    var first=bkMin(); for(var i=0;i<400&&bkOff(first)&&first<bkMax();i++) first=addDays(first,1);
+    bkCal=Cal(root,{start:first,min:bkMin(),max:bkMax(),state:function(ds){return {off:bkOff(ds)};},
+      pick:function(ds){bkDay=ds;bkTime=null;document.getElementById('c-date').value=ds||'';document.getElementById('c-time').value='';renderSlots();}});
+    bkCal.render(); renderSlots();
+  }
+
+  window.__calRender=function(){if(evCal){evCal.render();renderEvents();} if(bkCal){bkCal.render();renderSlots();}};
+  fetch('/calendario.json',{cache:'no-cache'}).then(function(r){if(!r.ok) throw 0;return r.json();}).then(function(d){data=d;initEvents();initBooking();})
+    .catch(function(){data={};initEvents();});
+})();
+</script>
+<script>
 (function(){
   var nodes=[], attrs=[];
   function collect(){
@@ -1288,6 +1502,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     document.title=lang==='en'?'VDMX Baja · Private Chef & Concierge':'VDMX Baja · Chef privada y concierge';
     if(window.__advFilter) window.__advFilter();
     if(window.__updatePlan) window.__updatePlan();
+    if(window.__calRender) window.__calRender();
     try{localStorage.setItem('vdmx-lang',lang);}catch(e){}
   }
   collect();
