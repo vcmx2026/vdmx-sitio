@@ -1426,7 +1426,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
 
   // ---------- community events ----------
   var remote=[];
-  function evSlug(f,t){t=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');return f+'-'+(t||'evento');}
+  function evSlug(f,t){t=String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');var c=t.length>60?t.slice(0,61).replace(/-[^-]*$/,''):t;return f+'-'+(c||t.slice(0,60)||'evento');}
   function shareEv(e,box){
     var url=location.origin+'/evento/'+evSlug(e.fecha,e.titulo)+(L()==='en'?'?l=en':''), title=tx(e,'titulo'), text=title+' · '+fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora):'');
     if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(){});return;}

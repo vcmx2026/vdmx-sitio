@@ -151,8 +151,9 @@ async function eventos(env) {
 // ---------------- share links: /evento/<fecha>-<titulo> ----------------
 // Same slug rule as the agenda script in public/index.html (evSlug).
 export function evSlug(fecha, titulo) {
-  const t = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
-  return fecha + '-' + (t || 'evento');
+  const t = String(titulo || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const cut = t.length > 60 ? t.slice(0, 61).replace(/-[^-]*$/, '') : t;
+  return fecha + '-' + (cut || t.slice(0, 60) || 'evento');
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 async function allEvents(req, env) {
