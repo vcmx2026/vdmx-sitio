@@ -1361,7 +1361,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
     "¿Organizas eventos en Baja?":"Do you host events in Baja?",
     "Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.":"Festivals, workshops, dinners or volunteer days: join as a partner and get your private link to post your events on this calendar, with your tickets and your Instagram.",
-    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
+    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
     "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
   });
   var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
@@ -1441,6 +1441,8 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       var when=fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora)+(e.fin?'–'+fmtTime(e.fin):''):'');
       b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')+(e.edad?' · '+T('Edad: ')+e.edad:'')));
       if(e.org){var o=el('p','ev-org',T('Organiza: ')+e.org);if(e.org_ig&&/^[A-Za-z0-9_.]{1,30}$/.test(e.org_ig)){o.appendChild(document.createTextNode(' · '));var ia=el('a',null,'@'+e.org_ig);ia.href='https://www.instagram.com/'+e.org_ig+'/';ia.target='_blank';ia.rel='noopener';o.appendChild(ia);}b.appendChild(o);}
+      var ar=(Array.isArray(e.artistas_ig)?e.artistas_ig:[]).filter(function(h){return /^[A-Za-z0-9_.]{1,30}$/.test(h);});
+      if(ar.length){var ap=el('p','ev-org',T('Con: '));ar.forEach(function(h,i){if(i)ap.appendChild(document.createTextNode(' · '));var a=el('a',null,'@'+h);a.href='https://www.instagram.com/'+h+'/';a.target='_blank';a.rel='noopener';ap.appendChild(a);});b.appendChild(ap);}
       if(tx(e,'descripcion')) b.appendChild(el('p',null,tx(e,'descripcion')));
       var gl=el('div','gl');
       var msg=T('Hola Victoria, quiero confirmar mi asistencia a este evento:')+'\n'+tx(e,'titulo')+'\n'+T('Fecha: ')+fmtLong(e.fecha)+(e.hora?'\n'+T('Hora: ')+fmtTime(e.hora):'')+(e.lugar?'\n'+T('Lugar: ')+e.lugar:'')+'\n'+T('Mi nombre: ')+'\n'+T('Personas: ');
