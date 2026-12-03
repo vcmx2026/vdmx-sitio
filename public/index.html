@@ -464,7 +464,7 @@ html[lang="en"] .aviso-note{display:block}
 .ig{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);margin-top:4px}
 .ig button{width:100%;font:inherit;font-weight:700;font-size:14px;color:var(--olive);background:var(--sand);border:0;padding:12px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
 .ig iframe{display:block;width:100%;height:560px;border:0;background:#fff}
-.ig-post{max-width:460px;background:#fff}
+.ig-post{max-width:460px;background:#fff;margin:0 0 6px}
 .ig-post iframe{height:620px}
 @media (max-width:460px){.ig-post iframe{height:540px}}
 .ev-join{background:var(--sand);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;margin-top:6px}
@@ -1457,7 +1457,11 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       c.id='ev-'+evSlug(e.fecha,e.titulo); if(c.id===focusId) c.classList.add('ev-focus');
       dt.appendChild(el('b',null,String(pd.getDate()))); dt.appendChild(el('span',null,pd.toLocaleDateString(loc(),{month:'short'}).replace('.','')));
       var b=el('div','ev-body');
-      if(e.imagen&&/^\/img\/[\w\/.-]+$/.test(e.imagen)){var im=document.createElement('img');im.className='ev-img';im.src=e.imagen;im.loading='lazy';im.decoding='async';im.alt=T('Cartel de ')+tx(e,'titulo');b.appendChild(im);}
+      var igs=[].concat(e.instagram||[]).map(igSrc).filter(Boolean).slice(0,4);
+      igs.forEach(function(src){
+        var ig=el('div','ig ig-post'),f=document.createElement('iframe');f.setAttribute('data-src',src);f.loading='lazy';f.title=T('Publicación de Instagram: ')+tx(e,'titulo');f.setAttribute('allowtransparency','true');f.setAttribute('scrolling','no');
+        ig.appendChild(f);b.appendChild(ig);});
+      if(!igs.length&&e.imagen&&/^\/img\/[\w\/.-]+$/.test(e.imagen)){var im=document.createElement('img');im.className='ev-img';im.src=e.imagen;im.loading='lazy';im.decoding='async';im.alt=T('Cartel de ')+tx(e,'titulo');b.appendChild(im);}
       b.appendChild(el('h4',null,tx(e,'titulo')));
       var when=fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora)+(e.fin?'–'+fmtTime(e.fin):''):'');
       b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')+(e.edad?' · '+T('Edad: ')+e.edad:'')));
@@ -1478,9 +1482,6 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       if(mq){var mp=el('div','ig'),mb=el('button',null,T('Ver mapa de referencia'));mb.type='button';
         mb.onclick=function(){var f=document.createElement('iframe');f.src='https://maps.google.com/maps?q='+encodeURIComponent(mq)+'&z=15&output=embed&hl='+L();f.loading='lazy';f.title=T('Mapa: ')+mq;f.referrerPolicy='no-referrer-when-downgrade';f.style.height='320px';mp.replaceChildren(f);};
         mp.appendChild(mb);b.appendChild(mp);}
-      [].concat(e.instagram||[]).map(igSrc).filter(Boolean).slice(0,4).forEach(function(src){
-        var ig=el('div','ig ig-post'),f=document.createElement('iframe');f.setAttribute('data-src',src);f.loading='lazy';f.title=T('Publicación de Instagram: ')+tx(e,'titulo');f.setAttribute('allowtransparency','true');f.setAttribute('scrolling','no');
-        ig.appendChild(f);b.appendChild(ig);});
       c.append(dt,b); box.appendChild(c);
     });
     loadIg();
