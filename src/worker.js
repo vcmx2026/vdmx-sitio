@@ -2,6 +2,7 @@
 //   POST /api/chat       AI assistant (Claude). Needs the secret ANTHROPIC_API_KEY; without it the
 //                        site falls back to its built-in fixed answers.
 //   POST /api/subscribe  "Experiencias de temporada" email list, stored in the portal's D1 (table guests).
+//   GET  /api/eventos    Community events sent by collaborators and approved by Victoria in portal.vdmxbaja.com/admin.
 // Conversations are not stored. Only daily counters (hashed IP) are kept to cap usage and cost.
 import KNOWLEDGE from './knowledge.js';
 
@@ -32,6 +33,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat') return guard(req, env, chat);
     if (url.pathname === '/api/subscribe') return guard(req, env, subscribe);
+    if (url.pathname === '/api/eventos' && req.method === 'GET') return eventos(env);
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
   }
@@ -127,4 +129,19 @@ async function subscribe(b, req, env) {
     ON CONFLICT(email) DO UPDATE SET name = COALESCE(excluded.name, guests.name), lang = excluded.lang, consent_text = excluded.consent_text, updated_at = excluded.updated_at, unsubscribed_at = NULL`)
     .bind(email, name, lang, CONSENT_ES, now, now).run();
   return json({ ok: true });
+}
+
+// ---------------- community events (approved collaborator events) ----------------
+async function eventos(env) {
+  try {
+    const r = await env.DB.prepare(`SELECT e.title, e.title_en, e.date, e.time, e.end_time, e.place, e.description, e.description_en, e.ticket_url, e.instagram_url,
+        c.name AS org, c.instagram AS org_ig, c.website AS org_web
+      FROM community_events e JOIN collaborators c ON c.id = e.collaborator_id
+      WHERE e.status = 'approved' AND c.active = 1 AND e.date >= date('now', '-62 days') ORDER BY e.date, e.time LIMIT 300`).all();
+    return new Response(JSON.stringify({ eventos: r.results || [] }), { headers: {
+      'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=120', 'X-Content-Type-Options': 'nosniff' } });
+  } catch (e) {
+    console.error(e && e.stack || e);
+    return json({ eventos: [], error: 'unavailable' }, 200);
+  }
 }
