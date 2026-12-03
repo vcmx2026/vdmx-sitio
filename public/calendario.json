@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+).",
+  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel; para varios usa una lista [\"link1\", \"link2\"]), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+).",
   "_ejemplo_evento": {
     "fecha": "2026-12-14",
     "hora": "09:00",
@@ -33,7 +33,7 @@
       "edad": "21+",
       "imagen": "/img/eventos/crania-madota-puma-2026-12-05.jpg",
       "boletos": "https://www.ticketfairy.com/event/crania-presents-madota-puma-5dec2026?pc=lastdance",
-      "instagram": "",
+      "instagram": "https://www.instagram.com/p/DgYeCtGEqna/",
       "org_ig": "craniareclaim",
       "artistas_ig": [
         "madotamusic",
