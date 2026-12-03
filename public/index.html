@@ -452,6 +452,7 @@ html[lang="en"] .aviso-note{display:block}
 .ev-meta{font-size:13px;color:var(--muted);font-weight:600}
 .ev-body .gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .ev-body .btn{padding:9px 16px;font-size:14px}
+.ev-img{display:block;width:100%;max-height:460px;object-fit:contain;background:var(--sand);border-radius:14px;margin-bottom:4px}
 .ev-org{font-size:13px;color:var(--tan-ink);font-weight:700}
 .ev-org a{color:inherit}
 .ig{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);margin-top:4px}
@@ -1360,7 +1361,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
     "¿Organizas eventos en Baja?":"Do you host events in Baja?",
     "Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.":"Festivals, workshops, dinners or volunteer days: join as a partner and get your private link to post your events on this calendar, with your tickets and your Instagram.",
-    "Quiero ser colaborador →":"I want to be a partner →","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
+    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
     "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
   });
   var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
@@ -1420,7 +1421,8 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
   function events(){return (data&&Array.isArray(data.eventos)?data.eventos:[]).concat(remote).filter(function(e){return e&&/^\d{4}-\d\d-\d\d$/.test(e.fecha)&&e.titulo;}).sort(function(a,b){return (a.fecha+(a.hora||'')).localeCompare(b.fecha+(b.hora||''));});}
   function gcal(e){
     var d=e.fecha.replace(/-/g,''), s=(e.hora||'').replace(':',''), f=(e.fin||'').replace(':','');
-    var dates=s?d+'T'+s+'00/'+d+'T'+(f||pad(Math.min(23,+s.slice(0,2)+2))+s.slice(2))+'00':d+'/'+addDays(e.fecha,1).replace(/-/g,'');
+    var ed=(f&&f<s)?addDays(e.fecha,1).replace(/-/g,''):d;
+    var dates=s?d+'T'+s+'00/'+ed+'T'+(f||pad(Math.min(23,+s.slice(0,2)+2))+s.slice(2))+'00':d+'/'+addDays(e.fecha,1).replace(/-/g,'');
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tx(e,'titulo'))+'&dates='+dates+'&ctz='+TZ+'&details='+encodeURIComponent(tx(e,'descripcion'))+'&location='+encodeURIComponent(e.lugar||'');
   }
   function renderEvents(){
@@ -1434,9 +1436,10 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       var c=el('article','ev'), dt=el('div','ev-date'), pd=parse(e.fecha);
       dt.appendChild(el('b',null,String(pd.getDate()))); dt.appendChild(el('span',null,pd.toLocaleDateString(loc(),{month:'short'}).replace('.','')));
       var b=el('div','ev-body');
+      if(e.imagen&&/^\/img\/[\w\/.-]+$/.test(e.imagen)){var im=document.createElement('img');im.className='ev-img';im.src=e.imagen;im.loading='lazy';im.decoding='async';im.alt=T('Cartel de ')+tx(e,'titulo');b.appendChild(im);}
       b.appendChild(el('h4',null,tx(e,'titulo')));
       var when=fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora)+(e.fin?'–'+fmtTime(e.fin):''):'');
-      b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')));
+      b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')+(e.edad?' · '+T('Edad: ')+e.edad:'')));
       if(e.org){var o=el('p','ev-org',T('Organiza: ')+e.org);if(e.org_ig&&/^[A-Za-z0-9_.]{1,30}$/.test(e.org_ig)){o.appendChild(document.createTextNode(' · '));var ia=el('a',null,'@'+e.org_ig);ia.href='https://www.instagram.com/'+e.org_ig+'/';ia.target='_blank';ia.rel='noopener';o.appendChild(ia);}b.appendChild(o);}
       if(tx(e,'descripcion')) b.appendChild(el('p',null,tx(e,'descripcion')));
       var gl=el('div','gl');

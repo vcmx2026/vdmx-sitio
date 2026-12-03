@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar.",
+  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel), org (quién organiza), org_ig (usuario de Instagram sin @), imagen (ruta del flyer, por ejemplo /img/eventos/archivo.webp), edad (por ejemplo 21+).",
   "_ejemplo_evento": {
     "fecha": "2026-12-14",
     "hora": "09:00",
@@ -9,11 +9,42 @@
     "lugar": "Playa La Cachora, Todos Santos",
     "descripcion": "Traemos bolsas y guantes. Trae agua, gorra y bloqueador.",
     "descripcion_en": "We bring bags and gloves. Bring water, a hat and sunscreen.",
-    "enlace": ""
+    "enlace": "",
+    "boletos": "",
+    "instagram": "",
+    "org": "",
+    "org_ig": "",
+    "imagen": "",
+    "edad": ""
   },
-  "eventos": [],
+  "eventos": [
+    {
+      "fecha": "2026-12-05",
+      "hora": "21:00",
+      "fin": "04:00",
+      "titulo": "Crania presenta: MADOTA / DJ PUMA",
+      "titulo_en": "Crania presents: MADOTA / DJ PUMA",
+      "lugar": "CATE en Crania · Air Disco, Global Makerspace & Artist Residency, San José del Cabo",
+      "descripcion": "Una noche de sábado de música electrónica en Crania. MADOTA es un dúo nacido en Irán y criado en Canadá que mezcla influencias de distintas culturas con un estilo ecléctico y juguetón, y ha puesto a bailar a pistas de Burning Man a Fusion Festival. Lo acompaña DJ PUMA, pionero de la escena electrónica de la Ciudad de México y residente de SundaySunday, con dos décadas de selecciones excepcionales.",
+      "descripcion_en": "A Saturday night of electronic music at Crania. MADOTA is an Iranian-born, Canadian-raised duo blending influences from different cultures with an eclectic, playful approach, and has filled dance floors from Burning Man to Fusion Festival. Joining them is DJ PUMA, a pioneer of Mexico City's electronic scene and SundaySunday resident, with two decades of exceptional selections.",
+      "org": "Crania",
+      "edad": "21+",
+      "imagen": "/img/eventos/crania-madota-puma-2026-12-05.webp",
+      "boletos": "",
+      "instagram": "",
+      "org_ig": ""
+    }
+  ],
   "reservas": {
-    "horarios": ["08:00", "10:00", "13:00", "15:00", "18:00", "19:00", "20:00"],
+    "horarios": [
+      "08:00",
+      "10:00",
+      "13:00",
+      "15:00",
+      "18:00",
+      "19:00",
+      "20:00"
+    ],
     "dias_cerrados": [],
     "fechas_ocupadas": [],
     "horarios_ocupados": {},
