@@ -13,5 +13,6 @@
     { "pattern": "vdmxbaja.com", "custom_domain": true },
     { "pattern": "www.vdmxbaja.com", "custom_domain": true }
   ],
+  "triggers": { "crons": ["17 13 * * *"] },
   "observability": { "enabled": true }
 }

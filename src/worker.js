@@ -4,6 +4,9 @@
 //   POST /api/subscribe  "Experiencias de temporada" email list, stored in the portal's D1 (table guests).
 //   GET  /evento/<id>    Share link for one event: preview tags (title, poster) for WhatsApp/Facebook, then opens it in the agenda.
 //   POST /api/clic       Anonymous counts for the agenda (opens, ticket/share/RSVP clicks). No cookies, no personal data: day + key + count in site_usage.
+//   POST /api/ig-run     Runs the Instagram importer now (called by portal.vdmxbaja.com/admin through a service binding; needs the run key from D1 settings).
+//   cron (daily)         Instagram importer: reads new posts from the watchlist (ig_watch) with the Instagram Graph API (Business Discovery),
+//                        asks Claude whether each post announces an event, and saves events as 'pending' drafts for Victoria to approve.
 //   GET  /api/eventos    Community events sent by collaborators and approved by Victoria in portal.vdmxbaja.com/admin.
 // Conversations are not stored. Only daily counters (hashed IP) are kept to cap usage and cost.
 import KNOWLEDGE from './knowledge.js';
@@ -31,12 +34,14 @@ Información del sitio:
 `;
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(igImport(env).then(r => console.log('ig-import', JSON.stringify(r))).catch(e => console.error('ig-import', e && e.stack || e))); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/api/chat') return guard(req, env, chat);
     if (url.pathname === '/api/subscribe') return guard(req, env, subscribe);
     if (url.pathname === '/api/eventos' && req.method === 'GET') return eventos(env);
     if (url.pathname === '/api/clic') return guard(req, env, clic);
+    if (url.pathname === '/api/ig-run' && req.method === 'POST') return igRunHttp(req, env);
     if (url.pathname.startsWith('/evento/') && req.method === 'GET') return shareEvent(req, env, url);
     if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);
     return env.ASSETS.fetch(req);
@@ -206,4 +211,127 @@ async function clic(b, req, env) {
   if (!kind || !slug) throw new HttpError(400, 'bad_click');
   await bump(env, 'ev:' + kind + ':' + slug);
   return json({ ok: true });
+}
+
+// ---------------- Instagram importer ----------------
+// Settings (D1 table settings, written by the portal admin): ig_token (Page access token), ig_user_id, ig_run_key.
+// Nothing is published automatically: every event found is saved as status 'pending' in community_events.
+const GRAPH = 'https://graph.facebook.com/v25.0/';
+const IG_CATS = ['musica', 'arte', 'cultura', 'gastronomia', 'comunidad', 'bienestar'];
+async function setting(env, k) { const r = await env.DB.prepare('SELECT v FROM settings WHERE k = ?').bind(k).first(); return r ? r.v : null; }
+async function setSetting(env, k, v) { await env.DB.prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, String(v)).run(); }
+const hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join('');
+
+async function igRunHttp(req, env) {
+  const key = await setting(env, 'ig_run_key');
+  const got = req.headers.get('X-Run-Key') || '';
+  if (!key || got.length !== key.length || got !== key) return json({ error: 'forbidden' }, 403);
+  try { return json(await igImport(env)); } catch (e) { console.error(e && e.stack || e); return json({ error: 'server_error' }, 500); }
+}
+
+function mxToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mazatlan', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+
+async function igImport(env) {
+  const token = await setting(env, 'ig_token'), me = await setting(env, 'ig_user_id');
+  if (!token || !me) return { skipped: 'not_connected' };
+  if (!env.ANTHROPIC_API_KEY) return { skipped: 'no_ai_key' };
+  const watch = (await env.DB.prepare('SELECT username FROM ig_watch WHERE active = 1 ORDER BY last_checked IS NOT NULL, last_checked LIMIT 25').all()).results || [];
+  const out = { accounts: 0, posts: 0, events: 0, errors: [] };
+  let budget = 30; // posts sent to the AI per run
+  const since = Date.now() - 14 * 864e5, today = mxToday();
+  for (const w of watch) {
+    const u = w.username; out.accounts++;
+    const fields = `business_discovery.username(${u}){username,name,media.limit(10){id,caption,media_type,media_url,thumbnail_url,permalink,timestamp}}`;
+    let data;
+    try {
+      const r = await fetch(GRAPH + me + '?fields=' + encodeURIComponent(fields) + '&access_token=' + encodeURIComponent(token));
+      data = await r.json();
+      if (!r.ok || data.error) {
+        const err = data && data.error || {};
+        if (err.code === 190) await setSetting(env, 'ig_status', 'token_invalid');
+        throw new Error((err.code || r.status) + ': ' + String(err.message || 'error').slice(0, 160));
+      }
+    } catch (e) {
+      out.errors.push(u + ' ' + e.message);
+      await env.DB.prepare('UPDATE ig_watch SET last_checked = ?, last_error = ? WHERE username = ?').bind(new Date().toISOString(), e.message, u).run();
+      continue;
+    }
+    await setSetting(env, 'ig_status', 'ok');
+    const bd = data.business_discovery || {}, media = (bd.media && bd.media.data) || [];
+    let found = 0;
+    for (const m of media) {
+      if (!m.id || !m.caption || Date.parse(m.timestamp) < since) continue;
+      const seen = await env.DB.prepare('SELECT 1 FROM ig_seen WHERE media_id = ?').bind(m.id).first();
+      if (seen) continue;
+      if (budget-- <= 0) break;
+      out.posts++;
+      let ev = null, result = 'no_event';
+      try { ev = await igExtract(env, m, bd.name || u); } catch (e) { console.error('extract', e); result = 'ai_error'; }
+      if (result === 'ai_error') { budget++; continue; } // try again next run
+      if (ev && ev.is_event && /^\d{4}-\d\d-\d\d$/.test(ev.date || '') && ev.date >= today && ev.title) {
+        result = await igSaveEvent(env, u, bd.name, ev, m) ? 'event' : 'duplicate';
+        if (result === 'event') { found++; out.events++; }
+      }
+      await env.DB.prepare('INSERT OR IGNORE INTO ig_seen (media_id, username, seen_at, result) VALUES (?,?,?,?)').bind(m.id, u, new Date().toISOString(), result).run();
+    }
+    await env.DB.prepare('UPDATE ig_watch SET last_checked = ?, last_error = NULL, found = found + ? WHERE username = ?').bind(new Date().toISOString(), found, u).run();
+  }
+  await setSetting(env, 'ig_last_run', JSON.stringify({ at: new Date().toISOString(), ...out }));
+  return out;
+}
+
+const IG_PROMPT = `You read one Instagram post from a venue, artist or organizer in Baja California Sur, Mexico, and decide whether it announces a specific upcoming event that the public can attend (concert, party, exhibition, festival, workshop, market, dinner, talk, volunteer day...).
+Return ONLY a JSON object, no other text:
+{"is_event": boolean,
+ "title": "short event name in Spanish (max 120 chars)", "title_en": "same in English",
+ "date": "YYYY-MM-DD (first day if several)", "time": "HH:MM 24h or empty", "end_time": "HH:MM or empty",
+ "place": "venue, town", "description": "2-3 sentences in Spanish, your own words, no hashtags or emojis", "description_en": "same in English",
+ "ticket_url": "https link for tickets or reservations if written in the caption, else empty",
+ "categories": up to 3 of ["musica","arte","cultura","gastronomia","comunidad","bienestar"]}
+Rules: is_event is false for general promos, menus, recaps of past events, giveaways, or when no concrete date is given. Infer the year from the post date (an event is never before the post date). Never invent a time, place or link that the post does not state. Use the flyer image too if one is attached.`;
+
+async function igExtract(env, m, owner) {
+  const content = [];
+  const img = m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url;
+  if (img && /^https:\/\//.test(img)) content.push({ type: 'image', source: { type: 'url', url: img } });
+  content.push({ type: 'text', text: `Account: ${owner}\nPost date: ${String(m.timestamp).slice(0, 10)}\nCaption:\n${String(m.caption).slice(0, 4000)}` });
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: env.CHAT_MODEL || MODEL, max_tokens: 2000, output_config: { effort: 'low' }, system: IG_PROMPT, messages: [{ role: 'user', content }] })
+  });
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 300);
+    // an image that can't be fetched shouldn't block the caption: retry once without it
+    if (content.length > 1 && /image/i.test(t)) return igExtract(env, { ...m, media_url: null, thumbnail_url: null }, owner);
+    throw new Error('anthropic ' + r.status + ' ' + t);
+  }
+  const j = await r.json();
+  const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (a < 0 || b < a) return null;
+  try { return JSON.parse(text.slice(a, b + 1)); } catch { return null; }
+}
+
+const cut = (v, n) => { const s = String(v == null ? '' : v).trim(); return s ? s.slice(0, n) : null; };
+const hhmm = v => /^\d{2}:\d{2}$/.test(String(v || '')) ? v : null;
+const https_ = v => /^https:\/\/[^\s"<>]{3,300}$/.test(String(v || '')) ? v : null;
+async function igSaveEvent(env, username, name, ev, m) {
+  const DB = env.DB, now = new Date().toISOString();
+  let c = await DB.prepare("SELECT id FROM collaborators WHERE lower(instagram) = lower(?) ORDER BY active DESC LIMIT 1").bind(username).first();
+  if (!c) {
+    c = { id: hex(16) };
+    await DB.prepare('INSERT INTO collaborators (id, token, name, instagram, lang, active, notes, created_at, updated_at) VALUES (?,?,?,?,?,1,?,?,?)')
+      .bind(c.id, hex(24), cut(name, 120) || username, username, 'es', 'Creado automáticamente por el importador de Instagram.', now, now).run();
+  }
+  const title = cut(ev.title, 140);
+  const dup = await DB.prepare('SELECT 1 FROM community_events WHERE (source_id = ?) OR (collaborator_id = ? AND date = ? AND lower(title) = lower(?))').bind(m.id, c.id, ev.date, title).first();
+  if (dup) return false;
+  const cats = (Array.isArray(ev.categories) ? ev.categories : []).filter((x, i, a) => IG_CATS.includes(x) && a.indexOf(x) === i).slice(0, 3).join(',') || null;
+  const perm = /^https:\/\/(www\.)?instagram\.com\/(p|reel|tv)\//.test(m.permalink || '') ? m.permalink : null;
+  await DB.prepare(`INSERT INTO community_events (id, collaborator_id, status, title, title_en, date, time, end_time, place, description, description_en, ticket_url, instagram_url, categories, review_note, source, source_id, created_at, updated_at)
+    VALUES (?,?,'pending',?,?,?,?,?,?,?,?,?,?,?,?,'instagram',?,?,?)`)
+    .bind(hex(16), c.id, title, cut(ev.title_en, 140), ev.date, hhmm(ev.time), hhmm(ev.end_time), cut(ev.place, 200) || cut(name, 200) || username,
+      cut(ev.description, 1500), cut(ev.description_en, 1500), https_(ev.ticket_url), perm, cats, null, m.id, now, now).run();
+  return true;
 }
