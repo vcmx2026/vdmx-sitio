@@ -117,7 +117,7 @@
       "20:00"
     ],
     "dias_cerrados": [],
-    "fechas_ocupadas": [],
+    "fechas_ocupadas": ["2026-12-06", "2026-12-24", "2026-12-31"],
     "horarios_ocupados": {},
     "aviso_minimo_dias": 2,
     "meses_adelante": 6
