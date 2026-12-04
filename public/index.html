@@ -455,6 +455,14 @@ html[lang="en"] .aviso-note{display:block}
 .ev-body .gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .ev-body .btn{padding:9px 16px;font-size:14px}
 .ev-img{display:block;width:100%;max-height:460px;object-fit:contain;background:var(--sand);border-radius:14px;margin-bottom:4px}
+.ev-filters{display:flex;flex-wrap:wrap;gap:8px}
+.ev-filters:empty{display:none}
+.ev-filters button{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ev-filters button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:#fff}
+.ev-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ev-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--tan-ink)}
+.ev-tag.star{background:var(--olive);color:#fff}
+.ev.ev-feat{border:2px solid var(--tan);background:linear-gradient(180deg,color-mix(in srgb,var(--sand) 55%,var(--surface)),var(--surface) 160px)}
 .ev-share{display:flex;flex-wrap:wrap;gap:8px;background:var(--sand);border-radius:14px;padding:10px}
 .ev-share a,.ev-share button{font:inherit;font-size:13px;font-weight:700;color:var(--olive);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;cursor:pointer}
 .ev.ev-focus{border-color:var(--olive);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 22%,transparent)}
@@ -900,6 +908,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="cal" id="ev-cal" aria-label="Calendario de eventos comunitarios"></div>
     <div class="ev-list">
       <div class="ev-list-h"><h3 id="ev-title">Próximos eventos</h3><button type="button" id="ev-all" hidden>Ver todos</button></div>
+      <div class="ev-filters" id="ev-filters" role="group" aria-label="Filtrar por categoría"></div>
       <div id="ev-items" class="ev-list" aria-live="polite"></div>
       <div class="ev-join"><h3 style="font-size:24px">¿Organizas eventos en Baja?</h3><p>Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.</p><div><a class="btn btn-ghost" href="#contacto" data-topic="Alianzas">Quiero ser colaborador →</a></div></div>
     </div>
@@ -1371,7 +1380,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
     "¿Organizas eventos en Baja?":"Do you host events in Baja?",
     "Festivales, talleres, cenas o voluntariados: súmate como colaborador y recibe tu enlace privado para publicar tus eventos en esta agenda, con tus boletos y tu Instagram.":"Festivals, workshops, dinners or volunteer days: join as a partner and get your private link to post your events on this calendar, with your tickets and your Instagram.",
-    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Agenda":"Events","Compartir":"Share","Publicación de Instagram: ":"Instagram post: ","Copiar enlace":"Copy link","¡Enlace copiado!":"Link copied!","Correo":"Email","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
+    "Quiero ser colaborador →":"I want to be a partner →","Cartel de ":"Poster for ","Con: ":"With: ","Agenda":"Events","Todos":"All","Música":"Music","Arte":"Art","Cultura y tradición":"Culture & tradition","Gastronomía":"Food & drink","Comunidad":"Community","Bienestar":"Wellness","★ Destacado":"★ Featured","Filtrar por categoría":"Filter by category","No hay eventos de esta categoría por ahora.":"No events in this category right now.","Compartir":"Share","Publicación de Instagram: ":"Instagram post: ","Copiar enlace":"Copy link","¡Enlace copiado!":"Link copied!","Correo":"Email","Cómo llegar":"Directions","Ver mapa de referencia":"Show map","Mapa: ":"Map: ","Edad: ":"Ages ","Comprar boletos":"Get tickets","Organiza: ":"Hosted by: ","Ver publicación de Instagram":"Show Instagram post",
     "Fecha: ":"Date: ","Hora: ":"Time: ","Lugar: ":"Place: ","Mi nombre: ":"My name: ","Personas: ":"People: "
   });
   var TZ='America/Mazatlan', WA='https://wa.me/523121168890?text=';
@@ -1436,8 +1445,23 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     var cp=el('button',null,T('Copiar enlace'));cp.type='button';cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){cp.textContent=T('¡Enlace copiado!');},function(){window.prompt(T('Copiar enlace'),url);});};
     p.appendChild(cp); var g=box.querySelector('.gl'); if(g) g.insertAdjacentElement('afterend',p); else box.appendChild(p);
   }
-  function fromApi(e){return {fecha:e.date,hora:e.time,fin:e.end_time,titulo:e.title,titulo_en:e.title_en,lugar:e.place,descripcion:e.description,descripcion_en:e.description_en,boletos:e.ticket_url,instagram:e.instagram_url,org:e.org,org_ig:e.org_ig,org_web:e.org_web};}
+  function fromApi(e){return {fecha:e.date,hora:e.time,fin:e.end_time,titulo:e.title,titulo_en:e.title_en,lugar:e.place,descripcion:e.description,descripcion_en:e.description_en,boletos:e.ticket_url,instagram:e.instagram_url,org:e.org,categorias:String(e.categories||'').split(',').filter(Boolean),destacado:!!e.featured,org_ig:e.org_ig,org_web:e.org_web};}
   function igSrc(u){var m=/^https:\/\/(?:www\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u||'');return m?'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/':'';}
+  var CATS=[['musica','Música'],['arte','Arte'],['cultura','Cultura y tradición'],['gastronomia','Gastronomía'],['comunidad','Comunidad'],['bienestar','Bienestar']], evCat=null;
+  function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return T(CATS[i][1]);return '';}
+  function cats(e){return (Array.isArray(e.categorias)?e.categorias:[]).filter(catName);}
+  function inCat(e){return !evCat||cats(e).indexOf(evCat)>=0;}
+  function renderFilters(){
+    var box=document.getElementById('ev-filters'); if(!box) return;
+    box.setAttribute('aria-label',T('Filtrar por categoría'));
+    var up=events().filter(function(e){return e.fecha>=today;}), used={};
+    up.forEach(function(e){cats(e).forEach(function(c){used[c]=1;});});
+    var keys=CATS.filter(function(c){return used[c[0]]||c[0]===evCat;});
+    box.textContent=''; if(!keys.length) return;
+    [['',T('Todos')]].concat(keys.map(function(c){return [c[0],T(c[1])];})).forEach(function(c){
+      var b=el('button',null,c[1]);b.type='button';b.setAttribute('aria-pressed',(evCat||'')===c[0]?'true':'false');
+      b.onclick=function(){evCat=c[0]||null;renderFilters();if(evCal)evCal.render();renderEvents();};box.appendChild(b);});
+  }
   function events(){return (data&&Array.isArray(data.eventos)?data.eventos:[]).concat(remote).filter(function(e){return e&&/^\d{4}-\d\d-\d\d$/.test(e.fecha)&&e.titulo;}).sort(function(a,b){return (a.fecha+(a.hora||'')).localeCompare(b.fecha+(b.hora||''));});}
   function gcal(e){
     var d=e.fecha.replace(/-/g,''), s=(e.hora||'').replace(':',''), f=(e.fin||'').replace(':','');
@@ -1447,14 +1471,17 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
   }
   function renderEvents(){
     var box=document.getElementById('ev-items'); if(!box) return;
-    var all=events(), list=evDay?all.filter(function(e){return e.fecha===evDay;}):all.filter(function(e){return e.fecha>=today;});
+    var all=events().filter(inCat), list=evDay?all.filter(function(e){return e.fecha===evDay;}):all.filter(function(e){return e.fecha>=today;});
+    if(!evDay) list=list.filter(function(e){return e.destacado;}).concat(list.filter(function(e){return !e.destacado;}));
+    renderFilters();
     document.getElementById('ev-title').textContent=evDay?fmtLong(evDay):T('Próximos eventos');
     document.getElementById('ev-all').hidden=!evDay; document.getElementById('ev-all').textContent=T('Ver todos');
     box.textContent='';
-    if(!list.length){box.appendChild(el('p','ev-empty',T(evDay?'No hay eventos este día.':'Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.')));return;}
+    if(!list.length){box.appendChild(el('p','ev-empty',T(evDay?'No hay eventos este día.':evCat?'No hay eventos de esta categoría por ahora.':'Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.')));loadIg();return;}
     list.forEach(function(e){
       var c=el('article','ev'), dt=el('div','ev-date'), pd=parse(e.fecha);
       c.id='ev-'+evSlug(e.fecha,e.titulo); if(c.id===focusId) c.classList.add('ev-focus');
+      if(e.destacado) c.classList.add('ev-feat');
       dt.appendChild(el('b',null,String(pd.getDate()))); dt.appendChild(el('span',null,pd.toLocaleDateString(loc(),{month:'short'}).replace('.','')));
       var b=el('div','ev-body');
       var igs=[].concat(e.instagram||[]).map(igSrc).filter(Boolean).slice(0,4);
@@ -1462,6 +1489,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
         var ig=el('div','ig ig-post'),f=document.createElement('iframe');f.setAttribute('data-src',src);f.loading='lazy';f.title=T('Publicación de Instagram: ')+tx(e,'titulo');f.setAttribute('allowtransparency','true');f.setAttribute('scrolling','no');
         ig.appendChild(f);b.appendChild(ig);});
       if(!igs.length&&e.imagen&&/^\/img\/[\w\/.-]+$/.test(e.imagen)){var im=document.createElement('img');im.className='ev-img';im.src=e.imagen;im.loading='lazy';im.decoding='async';im.alt=T('Cartel de ')+tx(e,'titulo');b.appendChild(im);}
+      var tg=cats(e); if(e.destacado||tg.length){var tw=el('div','ev-tags');if(e.destacado)tw.appendChild(el('span','ev-tag star',T('★ Destacado')));tg.forEach(function(k){tw.appendChild(el('span','ev-tag',catName(k)));});b.appendChild(tw);}
       b.appendChild(el('h4',null,tx(e,'titulo')));
       var when=fmtLong(e.fecha)+(e.hora?' · '+fmtTime(e.hora)+(e.fin?'–'+fmtTime(e.fin):''):'');
       b.appendChild(el('p','ev-meta',when+(e.lugar?' · '+e.lugar:'')+(e.edad?' · '+T('Edad: ')+e.edad:'')));
@@ -1513,9 +1541,8 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     var hit=want?events().filter(function(e){return evSlug(e.fecha,e.titulo)===want;})[0]:null;
     if(hit){focusId='ev-'+want; if(hit.fecha<today) evDay=hit.fecha;}
     var root=document.getElementById('ev-cal'); if(!root) return;
-    var days={}; events().forEach(function(e){days[e.fecha]=1;});
     var nxt=events().filter(function(e){return e.fecha>=today;})[0];
-    evCal=Cal(root,{start:hit?hit.fecha:nxt?nxt.fecha:today,toggle:true,legend:'Día con evento',state:function(ds){return {has:!!days[ds]};},pick:function(ds){evDay=ds;renderEvents();}});
+    evCal=Cal(root,{start:hit?hit.fecha:nxt?nxt.fecha:today,toggle:true,legend:'Día con evento',state:function(ds){return {has:events().some(function(e){return e.fecha===ds&&inCat(e);})};},pick:function(ds){evDay=ds;renderEvents();}});
     document.getElementById('ev-all').onclick=function(){evDay=null;evCal.clear();renderEvents();};
     evCal.render(); renderEvents(); trackAgenda();
     if(hit&&location.hash==='#eventos'){setTimeout(function(){var c=document.getElementById(focusId);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},250);}

@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel; para varios usa una lista [\"link1\", \"link2\"]), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+).",
+  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel; para varios usa una lista [\"link1\", \"link2\"]), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+). categorias: lista con una o más de musica, arte, cultura, gastronomia, comunidad, bienestar (para los filtros de la agenda). destacado: true para resaltar el evento con la etiqueta «Destacado» y mostrarlo primero.",
   "_ejemplo_evento": {
     "fecha": "2026-12-14",
     "hora": "09:00",
@@ -17,7 +17,11 @@
     "imagen": "",
     "edad": "",
     "artistas_ig": [],
-    "mapa": ""
+    "mapa": "",
+    "categorias": [
+      "comunidad"
+    ],
+    "destacado": false
   },
   "eventos": [
     {
@@ -39,7 +43,11 @@
         "madotamusic",
         "pumaregina"
       ],
-      "mapa": "Crania, San José del Cabo, Baja California Sur"
+      "mapa": "Crania, San José del Cabo, Baja California Sur",
+      "categorias": [
+        "musica"
+      ],
+      "destacado": false
     },
     {
       "fecha": "2026-12-31",
@@ -62,7 +70,12 @@
       "boletos": "https://tf.link/culpbqth",
       "instagram": "https://www.instagram.com/p/DgJGGnbSc2H/",
       "imagen": "",
-      "edad": ""
+      "edad": "",
+      "categorias": [
+        "musica",
+        "comunidad"
+      ],
+      "destacado": false
     },
     {
       "fecha": "2027-01-02",
@@ -86,7 +99,11 @@
       "boletos": "https://www.ticketfairy.com/event/into-something-good-rhye-2jan2027",
       "instagram": "https://www.instagram.com/p/DgGZs5Osvlt/",
       "imagen": "",
-      "edad": ""
+      "edad": "",
+      "categorias": [
+        "musica"
+      ],
+      "destacado": false
     }
   ],
   "reservas": {

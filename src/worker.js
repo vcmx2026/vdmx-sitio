@@ -138,10 +138,10 @@ async function subscribe(b, req, env) {
 // ---------------- community events (approved collaborator events) ----------------
 async function eventos(env) {
   try {
-    const r = await env.DB.prepare(`SELECT e.title, e.title_en, e.date, e.time, e.end_time, e.place, e.description, e.description_en, e.ticket_url, e.instagram_url,
+    const r = await env.DB.prepare(`SELECT e.title, e.title_en, e.date, e.time, e.end_time, e.place, e.description, e.description_en, e.ticket_url, e.instagram_url, e.categories, e.featured,
         c.name AS org, c.instagram AS org_ig, c.website AS org_web
       FROM community_events e JOIN collaborators c ON c.id = e.collaborator_id
-      WHERE e.status = 'approved' AND c.active = 1 AND e.date >= date('now', '-62 days') ORDER BY e.date, e.time LIMIT 300`).all();
+      WHERE e.status = 'approved' AND c.active = 1 AND e.date >= date('now', '-62 days') ORDER BY e.featured DESC, e.date, e.time LIMIT 300`).all();
     return new Response(JSON.stringify({ eventos: r.results || [] }), { headers: {
       'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=120', 'X-Content-Type-Options': 'nosniff' } });
   } catch (e) {
