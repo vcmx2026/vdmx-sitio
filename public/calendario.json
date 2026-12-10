@@ -50,6 +50,34 @@
       "destacado": false
     },
     {
+      "fecha": "2026-12-12",
+      "hora": "17:00",
+      "fin": "22:00",
+      "titulo": "ART ON SET en Olivos Rooftop: Lucy Quim & GARC!A · CIBERGOTCHI · TATI · ALEX MAIZ",
+      "titulo_en": "ART ON SET at Olivos Rooftop: Lucy Quim & GARC!A · CIBERGOTCHI · TATI · ALEX MAIZ",
+      "lugar": "Olivos Rooftop · Flamboyan Hotel & Residences, San José del Cabo",
+      "mapa": "Flamboyan Hotel & Residences, San José del Cabo, Baja California Sur",
+      "descripcion": "Música electrónica, gastronomía en vivo y cultura audiovisual en un encuentro que celebra el espíritu creativo de Los Cabos. Una tarde que se convierte en noche con vistas panorámicas de 360° desde Olivos Rooftop, en el Flamboyan Art District. DJ sets de Lucy Quim & GARC!A, CIBERGOTCHI, TATI y ALEX MAIZ; cocina en vivo del Chef Maxi Ríos (Toro kitchen food). Bebida de bienvenida de cortesía. Consumo mínimo: $450 MXN por persona. Reservaciones por DM a @olivosrooftop, sujetas a disponibilidad.",
+      "descripcion_en": "Electronic music, live gastronomy and audiovisual culture in a gathering that celebrates the creative spirit of Los Cabos. An afternoon that turns into night with 360° panoramic views from Olivos Rooftop in the Flamboyan Art District. DJ sets by Lucy Quim & GARC!A, CIBERGOTCHI, TATI and ALEX MAIZ; live cooking by Chef Maxi Ríos (Toro kitchen food). Complimentary welcome drink. Minimum spend: MXN $450 per person. Reservations by DM to @olivosrooftop, subject to availability.",
+      "enlace": "",
+      "boletos": "",
+      "instagram": "https://www.instagram.com/p/Dgvc1JAzEw1/",
+      "org": "Olivos Rooftop · Flamboyan Art District",
+      "org_ig": "olivosrooftop",
+      "imagen": "",
+      "edad": "",
+      "artistas_ig": [
+        "flamboyan_artdistrict"
+      ],
+      "categorias": [
+        "musica",
+        "gastronomia",
+        "arte",
+        "cultura"
+      ],
+      "destacado": false
+    },
+    {
       "fecha": "2026-12-31",
       "hora": "22:00",
       "fin": "",
@@ -117,7 +145,11 @@
       "20:00"
     ],
     "dias_cerrados": [],
-    "fechas_ocupadas": ["2026-12-06", "2026-12-24", "2026-12-31"],
+    "fechas_ocupadas": [
+      "2026-12-06",
+      "2026-12-24",
+      "2026-12-31"
+    ],
     "horarios_ocupados": {},
     "aviso_minimo_dias": 2,
     "meses_adelante": 6
