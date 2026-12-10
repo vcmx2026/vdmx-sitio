@@ -1423,7 +1423,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
     "Ese día ya no tiene horarios libres. Elige otro día.":"That day has no open times left. Please pick another day.",
     "Calendario de eventos comunitarios":"Community events calendar","Elige la fecha de tu servicio":"Pick the date of your service",
     "Mes anterior":"Previous month","Mes siguiente":"Next month","Día con evento":"Day with an event","No disponible":"Unavailable",
-    "Confirmar asistencia":"RSVP","Más información":"More info","Agregar a mi calendario":"Add to my calendar",
+    "Confirmar asistencia":"RSVP","Reservar mesa":"Reserve a table","Hola Victoria, quiero reservar mesa para este evento:":"Hi Victoria, I'd like to reserve a table for this event:","Hora de llegada: ":"Arrival time: ","Más información":"More info","Agregar a mi calendario":"Add to my calendar",
     "No hay eventos este día.":"No events on this day.",
     "Por ahora no hay eventos publicados. Déjame tu correo abajo y te aviso de los próximos.":"No events are posted right now. Leave your email below and I'll let you know about the next ones.",
     "Elegiste: ":"You picked: ","Hola Victoria, quiero confirmar mi asistencia a este evento:":"Hi Victoria, I'd like to RSVP to this event:",
@@ -1549,7 +1549,8 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
       var gl=el('div','gl');
       var msg=T('Hola Victoria, quiero confirmar mi asistencia a este evento:')+'\n'+tx(e,'titulo')+'\n'+T('Fecha: ')+fmtLong(e.fecha)+(e.hora?'\n'+T('Hora: ')+fmtTime(e.hora):'')+(e.lugar?'\n'+T('Lugar: ')+e.lugar:'')+'\n'+T('Mi nombre: ')+'\n'+T('Personas: ');
       if(e.boletos&&/^https:\/\//.test(e.boletos)){var tk=el('a','btn btn-solid',T('Comprar boletos'));tk.href=e.boletos;tk.target='_blank';tk.rel='noopener';gl.appendChild(tk);}
-      var r=el('a',e.boletos?'btn btn-ghost':'btn btn-solid',T('Confirmar asistencia')); r.href=WA+encodeURIComponent(msg); r.target='_blank'; r.rel='noopener'; gl.appendChild(r);
+      var mesa=e.reservar==='whatsapp'; if(mesa)msg=T('Hola Victoria, quiero reservar mesa para este evento:')+'\n'+tx(e,'titulo')+'\n'+T('Fecha: ')+fmtLong(e.fecha)+(e.lugar?'\n'+T('Lugar: ')+e.lugar:'')+'\n'+T('Mi nombre: ')+'\n'+T('Personas: ')+'\n'+T('Hora de llegada: ');
+      var r=el('a',e.boletos?'btn btn-ghost':'btn btn-solid',T(mesa?'Reservar mesa':'Confirmar asistencia')); r.href=WA+encodeURIComponent(msg); r.target='_blank'; r.rel='noopener'; gl.appendChild(r);
       var g=el('a','btn btn-ghost',T('Agregar a mi calendario')); g.href=gcal(e); g.target='_blank'; g.rel='noopener'; gl.appendChild(g);
       var sh=el('button','btn btn-ghost',T('Compartir'));sh.type='button';(function(e,b){sh.onclick=function(){shareEv(e,b);};})(e,b);gl.appendChild(sh);
       if(e.enlace&&/^https:\/\//.test(e.enlace)){var m=el('a','btn btn-ghost',T('Más información'));m.href=e.enlace;m.target='_blank';m.rel='noopener';gl.appendChild(m);}
@@ -1563,7 +1564,7 @@ function TT(t){ if(LANG!=='en') return t; var m=/^(.*) \((.*)\)$/.exec(t); if(!m
         b.querySelectorAll('a,button').forEach(function(a){
           var t=a.textContent, k=null, h=a.getAttribute('href')||'';
           if(/ticketfairy|tf\.link/.test(h)||t===T('Comprar boletos'))k='boletos';
-          else if(t===T('Confirmar asistencia'))k='rsvp';
+          else if(t===T('Confirmar asistencia')||t===T('Reservar mesa'))k='rsvp';
           else if(t===T('Agregar a mi calendario'))k='calendario';
           else if(t===T('Compartir'))k='compartir';
           else if(t===T('Cómo llegar'))k='como_llegar';

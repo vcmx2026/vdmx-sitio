@@ -1,5 +1,5 @@
 {
-  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel; para varios usa una lista [\"link1\", \"link2\"]), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+). categorias: lista con una o más de musica, arte, cultura, gastronomia, comunidad, bienestar (para los filtros de la agenda). destacado: true para resaltar el evento con la etiqueta «Destacado» y mostrarlo primero.",
+  "_instrucciones": "Edita este archivo para actualizar los dos calendarios de vdmxbaja.com. Fechas en formato AAAA-MM-DD y horas en 24 h (HH:MM), hora de Baja California Sur. Copia el bloque de _ejemplo_evento dentro de 'eventos' para publicar un evento nuevo. Los campos _en son la versión en inglés (opcionales). En 'reservas': horarios = horas que los clientes pueden elegir; dias_cerrados = días de la semana que no trabajas (0 domingo, 1 lunes ... 6 sábado); fechas_ocupadas = días completos sin disponibilidad; horarios_ocupados = horas ya apartadas, por ejemplo {\"2026-12-20\": [\"19:00\"]}; aviso_minimo_dias = cuántos días de anticipación pides; meses_adelante = hasta cuántos meses se puede reservar. Campos opcionales de cada evento: boletos (link https para comprar boletos), instagram (link del post o reel; para varios usa una lista [\"link1\", \"link2\"]), org (quién organiza), org_ig (usuario de Instagram sin @), artistas_ig (lista de usuarios de Instagram de artistas o invitados, sin @), mapa (dirección o nombre del lugar para el mapa; si lo dejas vacío se usa el lugar), imagen (ruta del flyer en JPG, por ejemplo /img/eventos/archivo.jpg, para que se vea al compartir en WhatsApp), edad (por ejemplo 21+). categorias: lista con una o más de musica, arte, cultura, gastronomia, comunidad, bienestar (para los filtros de la agenda). destacado: true para resaltar el evento con la etiqueta «Destacado» y mostrarlo primero. reservar: escribe \"whatsapp\" para que el botón principal diga «Reservar mesa» y te llegue la reservación por WhatsApp.",
   "_ejemplo_evento": {
     "fecha": "2026-12-14",
     "hora": "09:00",
@@ -21,7 +21,8 @@
     "categorias": [
       "comunidad"
     ],
-    "destacado": false
+    "destacado": false,
+    "reservar": ""
   },
   "eventos": [
     {
@@ -57,8 +58,8 @@
       "titulo_en": "ART ON SET at Olivos Rooftop: Lucy Quim & GARC!A · CIBERGOTCHI · TATI · ALEX MAIZ",
       "lugar": "Olivos Rooftop · Flamboyan Hotel & Residences, San José del Cabo",
       "mapa": "Flamboyan Hotel & Residences, San José del Cabo, Baja California Sur",
-      "descripcion": "Música electrónica, gastronomía en vivo y cultura audiovisual en un encuentro que celebra el espíritu creativo de Los Cabos. Una tarde que se convierte en noche con vistas panorámicas de 360° desde Olivos Rooftop, en el Flamboyan Art District. DJ sets de Lucy Quim & GARC!A, CIBERGOTCHI, TATI y ALEX MAIZ; cocina en vivo del Chef Maxi Ríos (Toro kitchen food). Bebida de bienvenida de cortesía. Consumo mínimo: $450 MXN por persona. Reservaciones por DM a @olivosrooftop, sujetas a disponibilidad.",
-      "descripcion_en": "Electronic music, live gastronomy and audiovisual culture in a gathering that celebrates the creative spirit of Los Cabos. An afternoon that turns into night with 360° panoramic views from Olivos Rooftop in the Flamboyan Art District. DJ sets by Lucy Quim & GARC!A, CIBERGOTCHI, TATI and ALEX MAIZ; live cooking by Chef Maxi Ríos (Toro kitchen food). Complimentary welcome drink. Minimum spend: MXN $450 per person. Reservations by DM to @olivosrooftop, subject to availability.",
+      "descripcion": "Música electrónica, gastronomía en vivo y cultura audiovisual en un encuentro que celebra el espíritu creativo de Los Cabos. Una tarde que se convierte en noche con vistas panorámicas de 360° desde Olivos Rooftop, en el Flamboyan Art District. DJ sets de Lucy Quim & GARC!A, CIBERGOTCHI, TATI y ALEX MAIZ; cocina en vivo del Chef Maxi Ríos (Toro kitchen food). Bebida de bienvenida de cortesía. Consumo mínimo: $450 MXN por persona. Reserva tu mesa con VDMX Baja por WhatsApp con el botón «Reservar mesa»; sujeto a disponibilidad.",
+      "descripcion_en": "Electronic music, live gastronomy and audiovisual culture in a gathering that celebrates the creative spirit of Los Cabos. An afternoon that turns into night with 360° panoramic views from Olivos Rooftop in the Flamboyan Art District. DJ sets by Lucy Quim & GARC!A, CIBERGOTCHI, TATI and ALEX MAIZ; live cooking by Chef Maxi Ríos (Toro kitchen food). Complimentary welcome drink. Minimum spend: MXN $450 per person. Reserve your table with VDMX Baja on WhatsApp using the «Reserve a table» button; subject to availability.",
       "enlace": "",
       "boletos": "",
       "instagram": "https://www.instagram.com/p/Dgvc1JAzEw1/",
@@ -78,7 +79,8 @@
         "arte",
         "cultura"
       ],
-      "destacado": false
+      "destacado": false,
+      "reservar": "whatsapp"
     },
     {
       "fecha": "2026-12-31",
